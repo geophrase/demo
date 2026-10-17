@@ -6,6 +6,8 @@ import { useGeophrase } from '@geophrase/react';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
+import Stack from '@mui/material/Stack';
 import { CartContext } from '@/context/CartContext';
 import { useAuth } from '@/hooks/useAuth';
 import {GEOPHRASE_API_KEY, GEOPHRASE_API_KEY_ID} from '@/constants/constants';
@@ -65,9 +67,18 @@ export default function Checkout() {
                     <CodeBlock codeString={JSON.stringify(address, null, 2)} language="JavaScript" />
                 </Box>
 
-                <Button variant="contained" sx={{ mt: 4 }}>
-                    Proceed to make payment
-                </Button>
+                <Alert severity="info" sx={{ mt: 4 }}>
+                    The demo ends here. On your website or app, the customer would go on to payment next.
+                </Alert>
+
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 2, alignItems: 'center' }}>
+                    <Button variant="contained" href="https://geophrase.com/register">
+                        Start free with ₹500 credit
+                    </Button>
+                    <Button variant="outlined" href="https://geophrase.com/docs/quick-start">
+                        Read the integration guide
+                    </Button>
+                </Stack>
             </Box>
         </Box>
     );
