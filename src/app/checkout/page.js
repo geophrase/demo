@@ -68,7 +68,7 @@ export default function Checkout() {
                 </Box>
 
                 <Alert severity="info" sx={{ mt: 4 }}>
-                    The demo ends here. On your website or app, the customer would go on to payment next.
+                    The demo ends here. On your website or app, the customer would continue to the next step of your checkout, such as payment.
                 </Alert>
 
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 2, alignItems: 'center' }}>
