@@ -58,7 +58,7 @@ export default function Checkout() {
 
     return (
         <Box sx={{ flexGrow: 1 }}>
-            <Header title="Select Address" backHref="/cart" />
+            <Header title="Select address" backHref="/cart" />
 
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mt: 2, mx: 2 }}>
                 <Typography>Geophrase Connect widget successfully handed over address to your application.</Typography>

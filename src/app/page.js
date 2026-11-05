@@ -24,7 +24,7 @@ export default function Home() {
 
     return (
         <Box sx={{ flexGrow: 1 }}>
-            <Header title="Demo Store" />
+            <Header title="Demo store" />
 
             <Stack direction="row" spacing={2} sx={{ mt: 4, justifyContent: 'center' }}>
                 {shoppingItems.map((item) => (
