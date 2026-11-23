@@ -17,4 +17,6 @@ export const shoppingItems = [
 ];
 
 export const GEOPHRASE_API_KEY_ID = 'kw71w5i5';
+// Delivery hub code from Settings > Delivery hubs (required when a business has multiple active hubs).
+export const GEOPHRASE_HUB_CODE = '70k79o7y';
 export const GEOPHRASE_API_KEY = process.env.NEXT_PUBLIC_GEOPHRASE_API_KEY;

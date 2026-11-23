@@ -10,7 +10,7 @@ import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import { CartContext } from '@/context/CartContext';
 import { useAuth } from '@/hooks/useAuth';
-import {GEOPHRASE_API_KEY, GEOPHRASE_API_KEY_ID} from '@/constants/constants';
+import { GEOPHRASE_API_KEY, GEOPHRASE_API_KEY_ID, GEOPHRASE_HUB_CODE } from '@/constants/constants';
 import Header from '@/components/Header';
 import CodeBlock from "@/components/CodeBlock";
 
@@ -19,15 +19,21 @@ export default function Checkout() {
     const { cartItems } = useContext(CartContext);
     const { phone, login } = useAuth();
     const [address, setAddress] = useState(null);
+    const [error, setError] = useState(null);
 
     const { open } = useGeophrase({
         keyId: GEOPHRASE_API_KEY_ID,
         key: GEOPHRASE_API_KEY,
+        hubCode: GEOPHRASE_HUB_CODE,
         theme: 'system',
         phone,
         onSuccess: (result) => {
+            setError(null);
             setAddress(result);
             login(result.address.verified_mobile_num);
+        },
+        onError: (err) => {
+            setError(err?.message || 'Could not resolve delivery address.');
         },
         onClose: () => router.push('/cart'),
     });
@@ -48,6 +54,31 @@ export default function Checkout() {
                 <Typography>
                     Set <code>NEXT_PUBLIC_GEOPHRASE_API_KEY</code> in your <code>.env</code> file. See README for setup.
                 </Typography>
+            </Box>
+        );
+    }
+
+    if (error && !address) {
+        return (
+            <Box sx={{ flexGrow: 1 }}>
+                <Header title="Select address" backHref="/cart" />
+                <Box sx={{ p: 3, maxWidth: 560, mx: 'auto' }}>
+                    <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>
+                    <Stack direction="row" spacing={2}>
+                        <Button
+                            variant="contained"
+                            onClick={() => {
+                                setError(null);
+                                open();
+                            }}
+                        >
+                            Try again
+                        </Button>
+                        <Button variant="outlined" onClick={() => router.push('/cart')}>
+                            Back to cart
+                        </Button>
+                    </Stack>
+                </Box>
             </Box>
         );
     }

@@ -48,18 +48,23 @@ In [src/app/checkout/page.js](src/app/checkout/page.js):
 
 ```js
 const { open } = useGeophrase({
+    keyId: GEOPHRASE_API_KEY_ID,
     key: GEOPHRASE_API_KEY,
+    hubCode: GEOPHRASE_HUB_CODE,
     theme: 'system',
     phone,
     onSuccess: (result) => { /* result contains the verified address */ },
+    onError: (error) => { /* handle API or network errors */ },
     onClose: () => router.push('/cart'),
 });
 ```
 
-- `key` — your API key.
-- `theme` — `'light'`, `'dark'`, or `'system'`. Passing this avoids a flash on first paint.
-- `phone` — pre-fills the widget if the user is already known.
-- `onSuccess` / `onClose` — callbacks for the merchant app.
+- `keyId`: your public API key ID (from Settings > API keys).
+- `key`: your API key.
+- `hubCode`: delivery hub code (from Settings > Delivery hubs; required when the business has more than one active delivery hub). Set `GEOPHRASE_HUB_CODE` in [src/constants/constants.js](src/constants/constants.js).
+- `theme`: `'light'`, `'dark'`, or `'system'`. Passing this avoids a flash on first paint.
+- `phone`: pre-fills the widget if the user is already known.
+- `onSuccess` / `onError` / `onClose`: callbacks for the merchant app.
 
 Call `open()` to launch the widget overlay.
 
