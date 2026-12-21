@@ -104,7 +104,7 @@ export default function Checkout() {
 
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 2, alignItems: 'center' }}>
                     <Button variant="contained" href="https://geophrase.com/register">
-                        Start free with ₹500 credit
+                        Start free, get ₹500 to use
                     </Button>
                     <Button variant="outlined" href="https://geophrase.com/docs/quick-start">
                         Read the integration guide
