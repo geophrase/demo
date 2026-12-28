@@ -22,6 +22,7 @@ echo "Recreating Next.js containers ..."
 docker compose -f compose.production.yaml up -d
 
 echo "Cleaning up old images ..."
-docker system prune -af --volumes
+# The versions of the last 7 days stay, so that going back needs no new build
+docker image prune -af --filter "until=168h"
 
 echo "Successfully deployed image tag $image_tag!"
