@@ -1,0 +1,11 @@
+.git
+.gitignore
+.github
+compose*.yaml
+Dockerfile*
+README*
+gha-creds-*.json
+deploy.sh
+nginx/
+node_modules/
+.next/
